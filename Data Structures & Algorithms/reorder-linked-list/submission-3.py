@@ -6,28 +6,17 @@
 
 class Solution:
     def reorderList(self, head: Optional[ListNode]) -> None:
-        slow, fast = head, head.next
-
-        while(fast and fast.next):
-            slow = slow.next
-            fast = fast.next.next
-
+        sentenial = ListNode()
+        sentenial.next = head
+        prev = head
+        while(prev.next and prev.next.next):
+            # reaching end of list
+            if(head.next.next == None):
+                temp = prev.next
+                prev.next = head.next
+                prev.next.next = temp
+                head.next = None
+                prev = prev.next.next
+                head = prev
+            head = head.next
         
-        second = slow.next
-        prev = slow.next = None
-        while(second):
-            temp = second.next
-            second.next = prev
-            prev = second
-            second = temp
-        
-        first,second = head, prev
-
-        while(second):
-            tmp1, tmp2 = first.next, second.next
-            first.next = second
-            second.next = tmp1
-            first = tmp1
-            second = tmp2
-        
-
